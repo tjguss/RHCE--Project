@@ -1,0 +1,47 @@
+---
+- name: All Question
+  hosts: all
+  tasks:
+    - name: Start Page
+      ansible.builtin.debug:
+        msg: "[ OK ] All Question"
+
+- name: 3) Install Packages
+  ansible.builtin.import_playbook: packages.yml
+
+- name: 4) USe Redhat System roles
+  ansible.builtin.import_playbook: time_sync2.yml
+
+- name: 6) Webserver Check
+  ansible.builtin.import_playbook: webservers.yml
+
+- name: 7) Create roles and Use
+  ansible.builtin.import_playbook: newrole.yml
+
+- name: 8) Create LVM and Use
+  ansible.builtin.import_playbook: lv.yml
+
+- name: 9) Create Host file
+  ansible.builtin.import_playbook: hosts.yml
+
+- name: 10) Change File Contents
+  ansible.builtin.import_playbook: issue.yml
+
+- name: 11) Create Web contents
+  ansible.builtin.import_playbook: webcontent.yml
+
+- name: 12) Create HardWare Report
+  ansible.builtin.import_playbook: hwreport.yml
+
+- name: 14) Create Users
+  ansible.builtin.import_playbook: users.yml
+
+- name: 15) FTP Server
+  ansible.builtin.import_playbook: ftp.yml
+
+- name: 16) Change System Runlevel
+  ansible.builtin.import_playbook: target.yml
+
+- name: 17) Play Job
+  ansible.builtin.import_playbook: cronjob.yml
+

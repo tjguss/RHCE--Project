@@ -1,0 +1,41 @@
+---
+- name: Configure the Web Server
+  hosts: webservers
+  tasks:
+    ########################################################
+    # 1) Install the Packages - httpd, mod_ssl, firewalld
+    # 2) Configure the services
+    #  * /var/www/html/hello.html
+    # 3) Start the Services - httpd, firewalld
+    # 4) Open the ports - http, https
+    ########################################################
+    - name: Install the Packages - httpd, mod_ssl, firewalld
+      ansible.builtin.dnf:
+        name:
+          - httpd
+          - mod_ssl
+          - firewalld
+        state: present
+    - name: Configure the services
+      ansible.builtin.copy:
+        content: "Hello World from {{ansible_fqdn}}"
+        dest: /var/www/html/hello.html
+        owner: root
+        group: root
+        mode: '0644'
+    - name: Start the Services - httpd, firewalld
+      ansible.builtin.systemd:
+        name: "{{ item }}"
+        state: started
+      loop:
+        - httpd
+        - firewalld
+    - name: Open the ports - http, https
+      ansible.posix.firewalld:
+        service: "{{ item }}"
+        state: enabled
+        permanent: true
+        immediate: true
+      loop: 
+        - http
+        - https
